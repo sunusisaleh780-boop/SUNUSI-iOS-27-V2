@@ -1,1 +1,21 @@
 
+workflows:
+  android-workflow:
+    name: SUNUSI iOS 27 V2
+    max_build_duration: 60
+
+    environment:
+      java: 17
+
+    scripts:
+      - name: Extract Android project
+        script: |
+          unzip -o "$CM_BUILD_DIR/SUNUSI_iOS_27_V2_Source_Project.zip" -d "$CM_BUILD_DIR"
+
+      - name: Build Android APK
+        script: |
+          cd "$CM_BUILD_DIR"
+          gradle assembleDebug
+
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
